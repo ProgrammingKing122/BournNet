@@ -1,0 +1,15 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UIS = game:GetService("UserInputService")
+
+local BournNet = require(ReplicatedStorage.Packages.BournNet).Start()
+
+BournNet.OnClient(function(payload)
+	print("[CLIENT]", payload)
+end)
+
+UIS.InputBegan:Connect(function(input, gp)
+	if gp then return end
+	if input.KeyCode == Enum.KeyCode.G then
+		BournNet.FireServer({ msg = "Aura Test" })
+	end
+end)
