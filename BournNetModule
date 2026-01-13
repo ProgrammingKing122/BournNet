@@ -1,1 +1,63 @@
+--!strict
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
+local IS_SERVER = RunService:IsServer()
+
+local BournNet = {}
+BournNet.RemoteFolderName = "BournNet"
+BournNet.EventName = "Test"
+
+local folder
+local event
+
+local function getOrCreate(parent, className, name)
+	local inst = parent:FindFirstChild(name)
+	if inst then
+		if inst.ClassName ~= className then
+			error(name .. " exists but is wrong class")
+		end
+		return inst
+	end
+	if not IS_SERVER then
+		return parent:WaitForChild(name)
+	end
+	inst = Instance.new(className)
+	inst.Name = name
+	inst.Parent = parent
+	return inst
+end
+
+local function ensure()
+	if event then return event end
+	folder = getOrCreate(ReplicatedStorage, "Folder", BournNet.RemoteFolderName)
+	event = getOrCreate(folder, "RemoteEvent", BournNet.EventName)
+	return event
+end
+
+function BournNet.Start()
+	ensure()
+	return BournNet
+end
+
+function BournNet.FireServer(payload)
+	assert(not IS_SERVER, "client only")
+	ensure():FireServer(payload)
+end
+
+function BournNet.OnServer(fn)
+	assert(IS_SERVER, "server only")
+	ensure().OnServerEvent:Connect(fn)
+end
+
+function BournNet.FireClient(player, payload)
+	assert(IS_SERVER, "server only")
+	ensure():FireClient(player, payload)
+end
+
+function BournNet.OnClient(fn)
+	assert(not IS_SERVER, "client only")
+	ensure().OnClientEvent:Connect(fn)
+end
+
+return BournNet
