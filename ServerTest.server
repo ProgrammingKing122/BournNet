@@ -1,0 +1,7 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local BournNet = require(ReplicatedStorage.Packages.BournNet).Start()
+
+BournNet.OnServer(function(player, payload)
+	print("[SERVER]", player.Name, payload)
+	BournNet.FireClient(player, { ok = true })
+end)
