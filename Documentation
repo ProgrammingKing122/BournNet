@@ -1,0 +1,45 @@
+API
+
+BournNet wraps a single RemoteEvent and exposes a small set of functions to send data between client and server.
+
+All data sent is referred to as a payload.
+
+BournNet.Start()
+
+Initializes BournNet and ensures the RemoteEvent exists.
+
+Safe to call multiple times.
+
+Client and server.
+
+BournNet.FireServer(payload)
+
+Sends a payload from the client to the server.
+
+Client only.
+
+BournNet.OnServer(callback)
+
+Registers a server callback for client messages.
+
+The callback receives:
+
+the Player who sent the message
+
+the payload they sent
+
+Server only.
+
+BournNet.FireClient(player, payload)
+
+Sends a payload from the server to a single client.
+
+Server only.
+
+BournNet.OnClient(callback)
+
+Registers a client callback for server messages.
+
+The callback receives the payload.
+
+Client only.
